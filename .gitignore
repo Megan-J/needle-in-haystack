@@ -1,0 +1,11 @@
+# Raw dataset and generated splits: too large for git, and reproducible
+creditcard.csv
+data/
+
+# Python
+.venv/
+__pycache__/
+
+# macOS and editors
+.DS_Store
+.idea/
