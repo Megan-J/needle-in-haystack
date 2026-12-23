@@ -2,7 +2,7 @@
 
 Real-time credit card fraud detection: transactions stream through Kafka to a Python scoring service on Kubernetes.
 
-**Status:** milestone 1 of 6 (baseline model) complete.
+**Status:** milestones 1 and 2 of 6 complete (baseline and better model).
 
 ## Run it
 
@@ -14,7 +14,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python split.py   # writes data/train.csv, val.csv, test.csv
 python train.py   # trains the baseline and prints its scores
+python track.py   # runs the experiments, logs them to MLflow, scores the final model
+mlflow ui --backend-store-uri sqlite:///mlflow.db   # browse the runs
 ```
+
+Other experiment scripts: `train_xgb.py`, `train_rf.py`, `compare_weights.py` and `tune_threshold.py`. On a Mac, XGBoost may need `brew install libomp`.
 
 ## Data split
 
@@ -46,3 +50,27 @@ Baseline: logistic regression on standardized `V1`-`V28` and `Amount`, no class 
 | Test | 0.736 | 0.520 | 0.696 | 53 | 75 |
 
 Every later model is compared with these on the same test set. Thresholds are tuned on validation only.
+
+## Model comparison (validation)
+
+Threshold 0.5, no class weighting.
+
+| Model | Precision | Recall | PR-AUC |
+| --- | --- | --- | --- |
+| Logistic regression | 0.659 | 0.474 | 0.651 |
+| Random forest | 0.951 | 0.684 | 0.773 |
+| XGBoost | 0.857 | 0.737 | 0.781 |
+
+- **Class weighting:** raised logistic regression's PR-AUC to 0.772, but with far more false alarms at 0.5. It did not improve PR-AUC for either tree model.
+- **Threshold:** tuned for best F1. XGBoost (0.705) and random forest (0.417) both caught 42 of 57 frauds with 2 false alarms.
+
+## Final model
+
+XGBoost, no class weighting, threshold 0.705, all chosen on validation. Random forest was nearly tied.
+
+| Test (75 frauds) | Precision | Recall | PR-AUC | Flagged | Caught | False alarms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 0.736 | 0.520 | 0.696 | 53 | 39 | 14 |
+| XGBoost | 0.946 | 0.707 | 0.791 | 56 | 53 | 3 |
+
+XGBoost likely does better because trees can learn combinations of columns, while logistic regression gives each column one fixed weight. With only 75 test frauds, small differences may be noise.

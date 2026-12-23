@@ -9,3 +9,7 @@ __pycache__/
 # macOS and editors
 .DS_Store
 .idea/
+
+# MLflow runs
+mlflow.db
+mlruns/
