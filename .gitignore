@@ -5,6 +5,7 @@ data/
 # Python
 .venv/
 __pycache__/
+.pytest_cache/
 
 # macOS and editors
 .DS_Store

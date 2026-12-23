@@ -29,6 +29,8 @@ python training/save_model.py   # saves the final model and threshold to model/
 uvicorn app:app --reload        # then open http://127.0.0.1:8000/docs
 ```
 
+Run the tests with `pip install -r requirements-dev.txt`, then `pytest`.
+
 `GET /health` checks the service. `POST /score` takes `V1`-`V28` and `Amount`, and returns `score` and `is_fraud`.
 
 ## Layout

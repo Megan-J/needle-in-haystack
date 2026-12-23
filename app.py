@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, create_model
 from xgboost import XGBClassifier
 
@@ -44,6 +46,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="needle-in-haystack", lifespan=lifespan)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    # Leave the rejected value out of the reply: NaN and infinity can't be written as JSON.
+    errors = [{"loc": e["loc"], "msg": e["msg"]} for e in exc.errors()]
+    return JSONResponse(status_code=422, content={"detail": errors})
 
 
 @app.get("/health")
