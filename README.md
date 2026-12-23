@@ -11,7 +11,7 @@ Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.k
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements/training.txt
 python training/split.py   # writes data/train.csv, val.csv, test.csv
 python training/train.py   # trains the baseline and prints its scores
 python training/track.py   # runs the experiments, logs them to MLflow, scores the final model
@@ -29,7 +29,7 @@ python training/save_model.py   # saves the final model and threshold to model/
 uvicorn app:app --reload        # then open http://127.0.0.1:8000/docs
 ```
 
-Run the tests with `pip install -r requirements-dev.txt`, then `pytest`.
+Run the tests with `pip install -r requirements/dev.txt`, then `pytest`.
 
 `GET /health` checks the service. `POST /score` takes `V1`-`V28` and `Amount`, and returns `score` and `is_fraud`.
 

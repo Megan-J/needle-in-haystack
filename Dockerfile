@@ -7,8 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 WORKDIR /app
 
 # Install packages before copying code, so code changes don't reinstall them.
-COPY requirements-api.txt .
-RUN pip install --no-cache-dir -r requirements-api.txt
+COPY requirements/api.txt requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 COPY model/ model/

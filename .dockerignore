@@ -1,5 +1,5 @@
 # Send Docker only what the image needs, never the dataset.
 *
-!requirements-api.txt
+!requirements/api.txt
 !app.py
 !model/
