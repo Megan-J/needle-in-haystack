@@ -33,6 +33,12 @@ Run the tests with `pip install -r requirements-dev.txt`, then `pytest`.
 
 `GET /health` checks the service. `POST /score` takes `V1`-`V28` and `Amount`, and returns `score` and `is_fraud`.
 
+### With Docker
+
+```bash
+docker compose up --build   # then open http://127.0.0.1:8000/docs
+```
+
 ## Layout
 
 | Path | Contents |
