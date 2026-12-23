@@ -12,13 +12,22 @@ Download `creditcard.csv` from the [ULB credit card fraud dataset](https://www.k
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python split.py   # writes data/train.csv, val.csv, test.csv
-python train.py   # trains the baseline and prints its scores
-python track.py   # runs the experiments, logs them to MLflow, scores the final model
+python training/split.py   # writes data/train.csv, val.csv, test.csv
+python training/train.py   # trains the baseline and prints its scores
+python training/track.py   # runs the experiments, logs them to MLflow, scores the final model
 mlflow ui --backend-store-uri sqlite:///mlflow.db   # browse the runs
 ```
 
-Other experiment scripts: `train_xgb.py`, `train_rf.py`, `compare_weights.py` and `tune_threshold.py`. On a Mac, XGBoost may need `brew install libomp`.
+Other experiment scripts: `training/train_xgb.py`, `training/train_rf.py`, `training/compare_weights.py` and `training/tune_threshold.py`. On a Mac, XGBoost may need `brew install libomp`.
+
+Run all commands from the repo folder.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `training/` | Split, exploration and experiments |
+| `data/` | Generated splits (not committed) |
 
 ## Data split
 
@@ -32,7 +41,7 @@ Split by time, so the model is always scored on transactions later than those it
 
 ## Data exploration
 
-Run `python explore.py` after `split.py`. No missing values; 1,081 duplicate rows, which are kept.
+Run `python training/explore.py` after `training/split.py`. No missing values; 1,081 duplicate rows, which are kept.
 
 Fraud patterns, from the training set only:
 
