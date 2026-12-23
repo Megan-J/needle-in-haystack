@@ -22,11 +22,22 @@ Other experiment scripts: `training/train_xgb.py`, `training/train_rf.py`, `trai
 
 Run all commands from the repo folder.
 
+## Scoring API
+
+```bash
+python training/save_model.py   # saves the final model and threshold to model/
+uvicorn app:app --reload        # then open http://127.0.0.1:8000/docs
+```
+
+`GET /health` checks the service. `POST /score` takes `V1`-`V28` and `Amount`, and returns `score` and `is_fraud`.
+
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `training/` | Split, exploration and experiments |
+| `app.py` | Scoring API |
+| `training/` | Split, exploration, experiments and model saving |
+| `model/` | Saved model and threshold, used by the API |
 | `data/` | Generated splits (not committed) |
 
 ## Data split
