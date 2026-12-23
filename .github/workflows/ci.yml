@@ -1,0 +1,36 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - run: pip install -r requirements/dev.txt
+      - run: python -m pytest
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t needle-api .
+      - name: Check that the container starts and answers
+        run: |
+          docker run -d --name api -p 8000:8000 needle-api
+          curl --fail --retry 15 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+      - name: Show container logs
+        if: failure()
+        run: docker logs api
